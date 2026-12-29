@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Book – BookLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="BookLoop home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span>Book<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="add-book.html" class="nav-link active">Add Book</a></li>
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="user-chip" data-auth-only>
+            <span id="nav-user-avatar" class="user-avatar">ST</span>
+            <span id="nav-user-name">Student</span>
+          </div>
+          <button id="logout-btn" type="button" class="btn btn-outline btn-sm" data-auth-only>
+            Logout
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="page-loader" class="auth-loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Verifying your session...</p>
+    </div>
+
+    <div id="page-content" class="hidden">
+      <section class="page-header">
+        <div class="container page-header-inner">
+          <div>
+            <h1>Add a Book for Borrowing</h1>
+            <p>Share a textbook so fellow students can borrow it from your listed pickup location.</p>
+          </div>
+          <a href="dashboard.html" class="btn btn-light btn-sm">Back to Dashboard</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container add-book-layout">
+          <div class="card">
+            <h2 class="card-title">Book Details</h2>
+            <div id="add-book-alert" class="alert hidden" role="alert"></div>
+
+            <form id="add-book-form" novalidate>
+              <div class="form-group">
+                <label for="title" class="form-label">
+                  Book Title <span class="required-mark">*</span>
+                </label>
+                <input
+                  id="title"
+                  name="title"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g., Operating System Concepts"
+                  required
+                />
+                <span id="title-error" class="field-error"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="subject" class="form-label">
+                    Subject <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g., Computer Science"
+                    list="subject-suggestions"
+                    required
+                  />
+                  <datalist id="subject-suggestions">
+                    <option value="Computer Science"></option>
+                    <option value="Mathematics"></option>
+                    <option value="Physics"></option>
+                    <option value="Chemistry"></option>
+                    <option value="Economics"></option>
+                    <option value="Psychology"></option>
+                    <option value="Biology"></option>
+                    <option value="Engineering"></option>
+                  </datalist>
+                  <span id="subject-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="year" class="form-label">
+                    Academic Year <span class="required-mark">*</span>
+                  </label>
+                  <select id="year" name="year" class="form-control" required>
+                    <option value="">Select year</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                  </select>
+                  <span id="year-error" class="field-error"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="availability" class="form-label">
+                    Availability <span class="required-mark">*</span>
+                  </label>
+                  <select id="availability" name="availability" class="form-control" required>
+                    <option value="Available">Available</option>
+                    <option value="Borrowed">Borrowed</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="pickup-location" class="form-label">
+                    Pickup Location <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    id="pickup-location"
+                    name="pickupLocation"
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g., Main Library, Desk 2"
+                    required
+                  />
+                  <span id="pickup-location-error" class="field-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Book Cover Image</span>
+                <div class="image-source-tabs" role="tablist">
+                  <button id="tab-upload" type="button" class="tab-btn active" role="tab">Upload File</button>
+                  <button id="tab-url" type="button" class="tab-btn" role="tab">Image URL</button>
+                </div>
+
+                <div id="upload-panel">
+                  <label for="book-image-file" class="file-drop">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #6d28d9;" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <strong>Click to choose a cover image</strong>
+                    <span id="selected-file-name">PNG, JPG, or WebP (optional – default cover used if skipped)</span>
+                  </label>
+                  <input id="book-image-file" type="file" accept="image/*" class="sr-only" />
+                  <span id="book-image-file-error" class="field-error"></span>
+                </div>
+
+                <div id="url-panel" class="hidden">
+                  <input
+                    id="book-image-url"
+                    type="url"
+                    class="form-control"
+                    placeholder="https://example.com/book-cover.jpg"
+                  />
+                  <span id="book-image-url-error" class="field-error"></span>
+                  <span class="form-hint">Paste a direct image link (optional – default cover used if empty).</span>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;">
+                <button id="submit-book-btn" type="submit" class="btn btn-accent btn-lg">
+                  Publish Book
+                </button>
+                <a href="dashboard.html" class="btn btn-outline btn-lg">Cancel</a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Preview Card -->
+          <aside class="card preview-card" aria-label="Live book preview">
+            <h2 class="card-title">Live Card Preview</h2>
+            <article class="book-card" style="box-shadow: none;">
+              <div class="book-cover-wrap">
+                <img
+                  id="preview-cover-img"
+                  src="assets/covers/default-cover.svg"
+                  alt="Book cover preview"
+                  class="book-cover"
+                />
+                <span id="preview-badge" class="badge badge-available book-badge-pos">Available</span>
+              </div>
+              <div class="book-body">
+                <div class="book-meta-top">
+                  <span id="preview-subject" class="subject-tag">Subject</span>
+                  <span id="preview-year" class="year-tag">Academic Year</span>
+                </div>
+                <h3 id="preview-title" class="book-title">Book Title</h3>
+                <div class="book-details" style="margin-bottom: 0;">
+                  <div class="book-detail-row">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span id="preview-pickup">Pickup location will appear here</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">BookLoop – Student Book Borrowing Platform</span>
+      <span>Built with HTML, CSS, JavaScript &amp; Firebase Auth</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/add-book.js"></script>
+</body>
+</html>

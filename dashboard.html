@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – BookLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="BookLoop home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span>Book<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="add-book.html" class="nav-link">Add Book</a></li>
+          <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="user-chip" data-auth-only>
+            <span id="nav-user-avatar" class="user-avatar">ST</span>
+            <span id="nav-user-name">Student</span>
+          </div>
+          <button id="logout-btn" type="button" class="btn btn-outline btn-sm" data-auth-only>
+            Logout
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="page-loader" class="auth-loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading your dashboard...</p>
+    </div>
+
+    <div id="page-content" class="hidden">
+      <section class="page-header">
+        <div class="container page-header-inner">
+          <div>
+            <h1 id="student-greeting">Welcome back</h1>
+            <p id="student-email">Manage your uploaded books, pickup locations, and return dates.</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="index.html#catalog" class="btn btn-light btn-sm">Borrow Books</a>
+            <a href="add-book.html" class="btn btn-accent btn-sm">+ Add Book</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Summary Stat Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon navy" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </div>
+              <div>
+                <div id="stat-uploaded" class="stat-value">0</div>
+                <div class="stat-label">Uploaded Books</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <div>
+                <div id="stat-borrowed" class="stat-value">0</div>
+                <div class="stat-label">Currently Borrowed</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div>
+                <div id="stat-available" class="stat-value">0</div>
+                <div class="stat-label">Available Campus Books</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Uploaded Books Panel -->
+          <div class="dashboard-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Uploaded Books</h2>
+                <p>Books you have listed on BookLoop with their pickup location and return date.</p>
+              </div>
+              <a href="add-book.html" class="btn btn-primary btn-sm">+ Add Book</a>
+            </div>
+
+            <div id="uploaded-table-wrap" class="table-wrap hidden">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Status</th>
+                    <th>Pickup Location</th>
+                    <th>Return Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="uploaded-books-body"></tbody>
+              </table>
+            </div>
+
+            <div id="uploaded-empty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <h3>No uploaded books yet</h3>
+              <p>List a textbook with its pickup location so other students can borrow it.</p>
+              <a href="add-book.html" class="btn btn-accent btn-sm">Upload Your First Book</a>
+            </div>
+          </div>
+
+          <!-- Borrowed Books Panel -->
+          <div class="dashboard-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Borrowed Books</h2>
+                <p>Books you are currently borrowing, including pickup location and due return date.</p>
+              </div>
+              <a href="index.html#catalog" class="btn btn-outline btn-sm">Browse Catalog</a>
+            </div>
+
+            <div id="borrowed-table-wrap" class="table-wrap hidden">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Pickup Location</th>
+                    <th>Return Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="borrowed-books-body"></tbody>
+              </table>
+            </div>
+
+            <div id="borrowed-empty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </div>
+              <h3>You haven't borrowed any books yet</h3>
+              <p>Visit the Home page to browse available books and pick a return date.</p>
+              <a href="index.html#catalog" class="btn btn-primary btn-sm">Browse Available Books</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">BookLoop – Student Book Borrowing Platform</span>
+      <span>Built with HTML, CSS, JavaScript &amp; Firebase Auth</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
